@@ -1,0 +1,18 @@
+{
+  "name": "Elan Pilates",
+  "short_name": "Elan",
+  "description": "Boutique women's Pilates studio — book classes, manage packages and credits.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7F1",
+  "theme_color": "#FBF7F1",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

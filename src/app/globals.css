@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #fbf7f1;
+  --foreground: #3d3531;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Hide scrollbars for the app-like horizontal rails */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer components {
+  .elan-card {
+    @apply rounded-3xl bg-white shadow-card border border-honey-soft/60;
+  }
+  .elan-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
+  }
+  .elan-tab {
+    @apply rounded-full px-5 py-2.5 text-sm font-medium transition-colors;
+  }
+  .elan-input {
+    @apply w-full rounded-2xl border border-honey bg-cream/60 px-4 py-3.5 text-charcoal
+      placeholder:text-charcoal-faint outline-none transition
+      focus:border-champagne focus:bg-white focus:ring-2 focus:ring-champagne/20;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-charcoal px-6 py-3.5
+      text-sm font-semibold text-cream shadow-soft transition active:scale-[0.98]
+      disabled:opacity-50 disabled:active:scale-100;
+  }
+  .btn-blush {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-blush px-6 py-3.5
+      text-sm font-semibold text-charcoal shadow-soft transition active:scale-[0.98]
+      disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-honey
+      bg-transparent px-6 py-3.5 text-sm font-semibold text-charcoal transition
+      active:scale-[0.98];
+  }
+}
+
+/* Shimmer for skeleton loaders */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  animation: shimmer 1.6s infinite;
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Editorial bio (HTML from trainer profiles) */
+.prose-elan p {
+  @apply mb-3 leading-relaxed text-charcoal-soft;
+}
+.prose-elan strong {
+  @apply font-semibold text-charcoal;
+}
+.prose-elan em {
+  @apply italic;
+}
